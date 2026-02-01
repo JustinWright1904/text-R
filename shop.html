@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - ReVIVE9 Handcrafted Jewelry</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #baa656;
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 2rem 5%;
+            text-align: center;
+            background-color: rgba(245, 243, 235, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #baa656;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+            max-width: 100%;
+            display: inline-block;
+            object-fit: contain;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #6b6b6b;
+            font-style: italic;
+        }
+
+        nav {
+            margin-top: 1.5rem;
+        }
+
+        nav a {
+            margin: 0 1.5rem;
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #baa656;
+        }
+
+        .products {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #f5f3eb;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: #f5f3eb;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #d4c5a0 0%, #baa656 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #f5f3eb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .ribbon {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(186,166,86,0.88);
+            transition: bottom 0.4s ease;
+        }
+
+        .product-card:hover .ribbon {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c2c2c;
+            font-weight: 400;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #6b6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: #baa656;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #baa656;
+            color: #f5f3eb;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #a39148;
+        }
+
+        footer {
+            background-color: #f5f3eb;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #6b6b6b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo img {
+                height: 50px;
+            }
+
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .cart {
+                font-size: 0.85rem;
+            }
+        }
+
+        .cart {
+            position: absolute;
+            top: 1.6rem;
+            right: 5%;
+            font-size: 0.95rem;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #cart-count {
+            background: #baa656;
+            color: #f5f3eb;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            min-width: 28px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="Revive39-logo.png" alt="ReVIVE9" width="180">
+        </div>
+        
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="shop.html">SHOP</a>
+            <a href="NW_Arrivals.html">NEW ARRIVALS</a>
+            <a href="about2.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+         <a href="cart.html" class="cart" aria-live="polite" aria-atomic="true">
+        CART <span id="cart-count">0</span>
+        </a>
+    </header>
+
+    <section class="products">
+        <h2 class="section-title">SHOP ALL JEWELRY</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                    <img src="bracllet_example1.jpeg" alt="Bracelet">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Bracelet</h3>
+                    <p class="product-description">Gray, glossy black, and gold beads with ivory tones and a marbled white-and-gray stone.</p>
+                    <p class="product-price">$10.00</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailingp</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailinge</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailingy</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing/p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing/p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">nameg</h3>
+                    <p class="product-description">detailingn</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name </h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing/p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">namee</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Name</h3>
+                    <p class="product-description">Cdetailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="product-info">Name</h3>
+                    <p class="product-description">detailing</p>
+                    <p class="product-price">$</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ReVIVE9. All rights reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            let cartCount = 0;
+            const cartEl = document.getElementById('cart-count');
+
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    cartCount++;
+                    cartEl.textContent = cartCount;
+
+                    const original = this.textContent;
+                    this.textContent = 'ADDED ✓';
+                    this.classList.add('added-temp');
+                    this.setAttribute('aria-pressed', 'true');
+
+                    setTimeout(() => {
+                        this.textContent = original;
+                        this.classList.remove('added-temp');
+                        this.removeAttribute('aria-pressed');
+                    }, 1100);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
